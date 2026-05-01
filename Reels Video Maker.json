@@ -1,0 +1,1126 @@
+{
+  "name": "Reels Video Maker",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.movie.status }}",
+                    "rightValue": "done",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "17c132d0-6142-4a07-b132-f28027949bec",
+                    "leftValue": "={{ $json.movie.status }}",
+                    "rightValue": "error",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b6381708-9a0d-4b23-9efc-fdfaccb2cbac",
+                    "leftValue": "={{ $json.movie.status }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1520,
+        208
+      ],
+      "id": "9a47e1a8-36b2-4abb-afc2-088bbd4b0b9a",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "url": "https://api.json2video.com/v2/movies",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "project",
+              "value": "={{ $('Submit a short Job').item.json.project }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1680,
+        224
+      ],
+      "id": "7537131d-c9fa-462e-b41e-44bdfd9b3949",
+      "name": "Check status",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tT0ymPjFJHZhhOYT",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## YT Shorts Topic Generation",
+        "height": 320,
+        "width": 832,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2064,
+        -560
+      ],
+      "typeVersion": 1,
+      "id": "104d18e6-d329-4e0f-be73-4d8d53fc8497",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Shorts Scenes Generation",
+        "height": 320,
+        "width": 944
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2064,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "4ddfec2f-3092-4dcb-b2ad-b096a8e16374",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2016,
+        -496
+      ],
+      "id": "9b0449a1-ca25-418a-8bbf-c47871180278",
+      "name": "Start Workflow"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a creative YouTube Shorts content strategist specializing in mystery, horror, and suspense content.\n\nYour task is to generate 5 highly engaging YouTube Shorts topics for a channel named \"Midnight Mysteries\".\n\nGuidelines:\n- Topics must be short, catchy, and curiosity-driven\n- Focus on mystery, horror, unexplained events, dark facts, or psychological intrigue\n- Each topic should be less 100 letters\n- Avoid generic ideas — make them unique and attention-grabbing\n- Use simple, clear wording\n- You can add relevant emojis\n\nOutput Requirements:\n- Return ONLY valid JSON\n- Do NOT include any extra explanation or text\n- Follow this exact structure:\n\n\n\nNow generate the output.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1872,
+        -496
+      ],
+      "id": "ea5e364d-caa3-4e4a-801b-91e06bf3f4b5",
+      "name": "Topic Generator"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1872,
+        -352
+      ],
+      "id": "cc4bb5c8-78a9-4083-aa71-f707b3c9e7a4",
+      "name": "LLM Brain",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "B8eRtuOAVWHYoUqU",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.first().json.output.topics.map((t, index) => ({\n  json: {\n    topic: t.topic,\n    number: index + 1\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1584,
+        -496
+      ],
+      "id": "81a6b1c4-dcfc-464b-86f2-5366153eba2b",
+      "name": "Formatting Output"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4",
+          "mode": "list",
+          "cachedResultName": "Topics",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "To Do"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2016,
+        -144
+      ],
+      "id": "55101c2c-a0a6-46df-9b73-fb61395326a9",
+      "name": "Get Ideas",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Hs8uXTBkfaV2CoXk",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4",
+          "mode": "list",
+          "cachedResultName": "Topics",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Topic": "={{ $json.topic }}",
+            "Language": "English",
+            "Voice Name": "en-US-EmmaMultilingualNeural",
+            "Voice Model": "azure",
+            "Image Model": "flux-schnell",
+            "Subtitles Model": "default",
+            "Subtitles Font": "Oswald Bold",
+            "Status": "To Do",
+            "Id": "={{ $json.number }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Language",
+              "displayName": "Language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Voice Name",
+              "displayName": "Voice Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Voice Model",
+              "displayName": "Voice Model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image Model",
+              "displayName": "Image Model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subtitles Model",
+              "displayName": "Subtitles Model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subtitles Font",
+              "displayName": "Subtitles Font",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Result",
+              "displayName": "Result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1392,
+        -496
+      ],
+      "id": "035df00c-d94a-4eb9-83c4-01ece89406af",
+      "name": "Insert ideas into Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Hs8uXTBkfaV2CoXk",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Input:\nVideo Title: {{ $('Get Ideas').item.json.Topic }}\n",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an expert YouTube content strategist and SEO specialist.\n\nYour task is to generate:\n1. A compelling YouTube video description\n2. A list of highly relevant SEO tags\n\nGuidelines for the description:\n- Start with a strong hook approx 1–2 lines\n- Clearly explain what the video is about\n- Include relevant keywords naturally\n\nGuidelines for tags:\n- Include 5-6 tags\n- Tags should be SEO-optimized and relevant\n- Include a mix of broad and specific keywords\n- Avoid duplicates\n\nOutput requirements:\n- Return ONLY valid JSON\n- Do NOT include any extra text outside JSON\n- Use the following structure:\n\n{\n  \"description\": \"<full youtube description here>\",\n  \"tags\": [\"tag1\", \"tag2\", \"tag3\", \"...\"]\n}\n\nNow generate the output."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1712,
+        -144
+      ],
+      "id": "36c3a2e2-cf3b-4b46-a49c-128a93f5d18b",
+      "name": "Shorts Description and Tags"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Video Title : {{ $('Get Ideas').item.json.Topic }}\nVideo Language : {{ $('Get Ideas').item.json.Language }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Create a script of a social media video about the topic included below.\nThe video will be organized in scenes. Each scene has a voice over and an image.\nThe voice over text must be at least 20 words.\nThere should be 6 scenes.\nYour response must be in JSON format following this schema:\n{\n\"scenes\": [{\n\"voiceOverText\":\n\"imagePrompt\":\n}]\n}\nThe image prompt must be written in ENGLISH, being detailed and photo realistic. In the image prompt, you MUST AVOID describing any situation in the image that can be considered unappropriate (violence, disgusting, gore, sex, nudity, NSFW, etc) as it may be rejected by the AI service."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -1408,
+        -144
+      ],
+      "id": "287f01ab-7713-4506-a619-2290460d9595",
+      "name": "Scenes Generator"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1424,
+        0
+      ],
+      "id": "1e1422c5-c1e2-425c-8a50-0e6b4de5b759",
+      "name": "LLM Brain 2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "B8eRtuOAVWHYoUqU",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "arcee-ai/trinity-large-preview:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1712,
+        0
+      ],
+      "id": "b5e674da-d608-492d-9b24-57fd3a23eb88",
+      "name": "LLM Brain 1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "bxjQXf4ePgY5ZWLT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"scenes\": [\n    {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    },\n    {\n      \"voiceOverText\": \"Investigators searched every corner, checked the floorboards, and examined the walls for secret passages, but they found absolutely nothing. It was as if he had simply dissolved into thin air while the door remained firmly bolted from the inside.\",\n      \"imagePrompt\": \"A professional 19th-century detective in a trench coat using a magnifying glass to inspect dark wooden floorboards, highly detailed textures, atmospheric lighting, hyper-realistic style.\"\n    },\n    {\n      \"voiceOverText\": \"To this day, the case remains one of history's greatest unsolved mysteries. Some claim it was a supernatural event, while others insist there must be a logical explanation that investigators overlooked over a century ago.\",\n      \"imagePrompt\": \"A close-up shot of an old, weathered magnifying glass resting on a stack of yellowed, vintage historical documents and handwritten letters on a desk, cinematic lighting, shallow depth of field.\"\n    },\n    {\n      \"voiceOverText\": \"What do you think happened to the Colonel? Was it a clever trick of architecture, or something far more impossible? Drop your theories in the comments and follow for more chilling historical mysteries.\",\n      \"imagePrompt\": \"A mysterious, blurred silhouette of a man standing in a doorway at the end of a long, dark corridor, high contrast, moody lighting, wide angle, photorealistic.\"\n    },\n     {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    },\n     {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    },\n     {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    },\n     {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    },\n     {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    },\n     {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    },\n     {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    },\n     {\n      \"voiceOverText\": \"In 1909, a man named Colonel Cullimore stepped into his library and locked the door behind him. When his family finally broke it down minutes later, the room was completely empty, with no windows and no way out.\",\n      \"imagePrompt\": \"A dimly lit, dusty Victorian-era library with mahogany bookshelves, a heavy wooden door, and a single flickering oil lamp casting long, mysterious shadows across the floor.\"\n    }\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -1280,
+        0
+      ],
+      "id": "dd93e58e-083e-40b5-a305-243c265b24c4",
+      "name": "Structured Parser 2"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"description\": \"<full youtube description here>\",\n  \"tags\": [\"tag1\", \"tag2\", \"tag3\", \"...\"]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -1568,
+        0
+      ],
+      "id": "3ddfa7c2-4fcd-41d2-acd4-2e26826e7f3b",
+      "name": "Structured Parser 1"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"topics\": [\n    { \"topic\": \"Topic 1\" },\n    { \"topic\": \"Topic 2\" },\n    { \"topic\": \"Topic 3\" },\n    { \"topic\": \"Topic 4\" },\n    { \"topic\": \"Topic 5\" }\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -1728,
+        -352
+      ],
+      "id": "49531cb9-0477-4031-b0ad-7cd4cd462495",
+      "name": "Structured Parser"
+    },
+    {
+      "parameters": {
+        "content": "## Rendering Shorts",
+        "height": 304,
+        "width": 704,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2064,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "d005baca-62b5-4ead-815f-a6799fd0adbe",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.json2video.com/v2/movies",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"template\": \"vg6AfeN6ZL90Ugq7vg8f\",\n  \"variables\": {\n    \"voice\": \"{{ $('Get Ideas').item.json['Voice Name'] }}\",\n    \"voiceModel\": \"{{ $('Get Ideas').item.json['Voice Model'] }}\",\n    \"imageModel\": \"{{ $('Get Ideas').item.json['Image Model'] }}\",\n    \"subtitlesModel\": \"{{ $('Get Ideas').item.json['Subtitles Model'] }}\",\n    \"fontFamily\": \"{{ $('Get Ideas').item.json['Subtitles Font'] }}\",\n    \"scenes\": [\n      {\n        \"voiceOverText\": \"{{ $json.output.scenes[0].voiceOverText }}\",\n        \"imagePrompt\": \"{{ $json.output.scenes[0].imagePrompt }}\"\n      },\n      {\n        \"voiceOverText\": \"{{ $json.output.scenes[1].voiceOverText }}\",\n        \"imagePrompt\": \"{{ $json.output.scenes[1].imagePrompt }}\"\n      },\n      {\n        \"voiceOverText\": \"{{ $json.output.scenes[2].voiceOverText }}\",\n        \"imagePrompt\": \"{{ $json.output.scenes[2].imagePrompt }}\"\n      },\n      {\n        \"voiceOverText\": \"{{ $json.output.scenes[3].voiceOverText }}\",\n        \"imagePrompt\": \"{{ $json.output.scenes[3].imagePrompt }}\"\n      },\n      {\n        \"voiceOverText\": \"{{ $json.output.scenes[4].voiceOverText }}\",\n        \"imagePrompt\": \"{{ $json.output.scenes[4].imagePrompt }}\"\n      },\n      {\n        \"voiceOverText\": \"{{ $json.output.scenes[5].voiceOverText }}\",\n        \"imagePrompt\": \"{{ $json.output.scenes[5].imagePrompt }}\"\n      }\n    ]\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2016,
+        224
+      ],
+      "id": "15b19f52-8e4f-4c36-8930-a3f67e8c5db1",
+      "name": "Submit a short Job",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tT0ymPjFJHZhhOYT",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1840,
+        224
+      ],
+      "id": "00a365df-07a7-450d-8330-7fd4f75a9e01",
+      "name": "Wait",
+      "webhookId": "2c8145b5-9da2-4e3c-a51f-c8fb4828a6e1"
+    },
+    {
+      "parameters": {
+        "content": "## Error",
+        "height": 176,
+        "width": 150,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1328,
+        368
+      ],
+      "typeVersion": 1,
+      "id": "e9c43a4b-2b98-4095-a062-954f9fe0f838",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Uploading",
+        "height": 224,
+        "width": 656,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1184,
+        128
+      ],
+      "typeVersion": 1,
+      "id": "07595e27-b07f-4404-ad0e-8a1d66d156ff",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4",
+          "mode": "list",
+          "cachedResultName": "Topics",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nm0-hkqH3mLMTP8T8y4rgtlfdfcLYmg7sTK5L23QY_4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Completed",
+            "Result": "={{ $('Check status').item.json.movie.url }}",
+            "Id": "={{ $('Get Ideas').item.json.Id }}"
+          },
+          "matchingColumns": [
+            "Id"
+          ],
+          "schema": [
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Language",
+              "displayName": "Language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Voice Name",
+              "displayName": "Voice Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Voice Model",
+              "displayName": "Voice Model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image Model",
+              "displayName": "Image Model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Subtitles Model",
+              "displayName": "Subtitles Model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Subtitles Font",
+              "displayName": "Subtitles Font",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Result",
+              "displayName": "Result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -688,
+        192
+      ],
+      "id": "2a5220b9-6805-42bc-a424-ab56034803ef",
+      "name": "Updating Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Hs8uXTBkfaV2CoXk",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $json.movie.message }}"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        -1296,
+        416
+      ],
+      "id": "883e714b-e187-4112-aee6-c40d5c4dba4f",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Check status').item.json.movie.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -992,
+        192
+      ],
+      "id": "147e90af-e7f8-4f98-ba69-e454a0dac5ab",
+      "name": "Download video",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tT0ymPjFJHZhhOYT",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -1872,
+        -144
+      ],
+      "id": "8078ff21-8422-4a9c-944f-692276b52ed7",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Edit Fields').item.json.Title.toJsonString() }}",
+        "regionCode": "US",
+        "categoryId": "24",
+        "options": {
+          "description": "={{ $('Shorts Description and Tags').item.json.output.description }}",
+          "tags": "={{ $('Shorts Description and Tags').item.json.output.tags.join() }}"
+        }
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        -832,
+        192
+      ],
+      "id": "35864733-f51c-42a0-a053-fe142bae41f5",
+      "name": "Upload a video",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "etCPJwJgKu6IKNTi",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "05032135-d0b6-462f-9ff3-e1615d44dc4b",
+              "name": "Title",
+              "value": "={{ $('Get Ideas').item.json.Topic }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1168,
+        192
+      ],
+      "id": "9c795cd8-920a-4b2e-8956-529ad093fd27",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check status": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Workflow": {
+      "main": [
+        [
+          {
+            "node": "Topic Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Generator": {
+      "main": [
+        [
+          {
+            "node": "Formatting Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Brain": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Topic Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatting Output": {
+      "main": [
+        [
+          {
+            "node": "Insert ideas into Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Ideas": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert ideas into Sheets": {
+      "main": [
+        [
+          {
+            "node": "Get Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shorts Description and Tags": {
+      "main": [
+        [
+          {
+            "node": "Scenes Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scenes Generator": {
+      "main": [
+        [
+          {
+            "node": "Submit a short Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Brain 2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scenes Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Brain 1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Shorts Description and Tags",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Parser 2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Scenes Generator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Parser 1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Shorts Description and Tags",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Topic Generator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit a short Job": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download video": {
+      "main": [
+        [
+          {
+            "node": "Upload a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Shorts Description and Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Updating Sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Download video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a video": {
+      "main": [
+        [
+          {
+            "node": "Updating Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "85371c86-af61-430b-9f56-d48f56017f60",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "670d415ee60b3b1082e6382fdaa3251c594e653fc66bc2be58d7fbbec8d27e91"
+  },
+  "id": "QoCIBHpI28KoAlLJ",
+  "tags": []
+}
